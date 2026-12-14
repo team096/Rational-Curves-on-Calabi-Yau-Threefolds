@@ -1,0 +1,725 @@
+\documentclass{amsart}
+\usepackage{amssymb,amsfonts,mathtools,mathrsfs}
+\usepackage{booktabs,enumitem,microtype,xurl}
+\usepackage{hyperref}
+\hypersetup{bookmarksnumbered=true,colorlinks=true,linkcolor=blue,
+  citecolor=blue,filecolor=blue,menucolor=blue,urlcolor=blue,
+  pdfnewwindow=true,pdfstartview={FitBH null},
+  pdftitle={Rational curves on Calabi-Yau threefolds of Picard number at least two},
+  pdfauthor={Haoran Zhu (research archive)},
+  pdfsubject={AI-generated proof attempt awaiting independent verification}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\raggedbottom
+\emergencystretch=1em
+\newcommand{\step}[1]{\par\medskip\noindent\emph{Step #1.}\enspace}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Nef}{Nef}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\mult}{mult}
+
+\title[Rational curves on Calabi--Yau threefolds]{Rational curves on Calabi--Yau threefolds of Picard number at least two}
+\author{Haoran Zhu}
+\address{Qiuzhen College, Tsinghua University, Beijing, China}
+\email{zhu-hr22@mails.tsinghua.edu.cn}
+\date{Research draft of 14 December 2026}
+\begin{document}
+\begin{abstract}
+Let $X$ be a smooth projective threefold with trivial canonical
+bundle and Picard number at least two. We propose a proof that $X$
+contains a rational curve if and only if its second Chern class
+is numerically nonzero. In particular, a simply connected $X$ of
+Picard number at least two contains a rational curve. We do not
+assume the existence of a nonzero rational class on the boundary
+of the nef cone. We
+approximate a real nef divisor by ample Cartier divisors and
+compare the families of curves of small degree with respect to
+successive polarisations.
+\end{abstract}
+\maketitle
+\noindent\textbf{Status of the draft.}
+AI developed the proposed argument and drafted the manuscript.
+The proof awaits independent mathematical verification.
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+We work over the field of complex numbers.
+
+\topic{Rational curves}
+Let $X$ be a smooth projective variety. If $K_X$ is not nef, the
+cone theorem gives a rational curve on $X$. In fact it gives such a
+curve on which $K_X$ has negative degree. Suppose now that
+$K_X\sim 0$. In this case even the existence of a rational curve
+depends on the variety. For example, an abelian variety contains
+no rational curve whereas every projective K3 surface contains a
+rational curve by Bogomolov and Mumford, see \cite{MM}.
+
+In dimension three it is expected that a simply connected $X$
+with $K_X\sim 0$ contains a rational curve. The Picard number
+$\rho(X)$ plays an important role in this problem. Wilson
+\cite{Wil} studied the case when this number is large. Heath-Brown
+and Wilson \cite{HBW} showed that if $\rho(X)>13$, then there is a
+birational contraction whose exceptional locus is covered by
+rational curves. At the other end, when $\rho(X)=2$, the existence
+of a rational curve is a question of Sano recorded by Oguiso
+\cite[Question~1.7(2)]{Og}.
+
+\pagebreak[4]
+\topic{Main results}
+We propose the following answer to the existence question.
+
+\begin{theorem}\label{thm:main}
+Let $X$ be a smooth simply connected projective threefold.
+Assume that $K_X\sim 0$ and $\rho(X)\ge 2$. Then $X$ contains a
+rational curve.
+\end{theorem}
+
+What happens if we drop simple connectedness? If $X$ admits a
+finite \'etale cover by an abelian variety, then there is no
+rational curve on $X$ as any morphism $\PP^1\to X$ lifts to the
+cover. This can happen even when $h^1(X,\OO_X)=0$. By a result of
+Oguiso and Sakurai \cite[Theorem~0.1]{OS}, in the latter case the
+Picard number of such a quotient is two or three and both
+possibilities occur.
+
+\begin{cor}\label{cor:general}
+Let $X$ be a smooth projective threefold with $K_X\sim 0$ and
+$\rho(X)\ge 2$. Then the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $X$ contains a rational curve.
+\item $c_2(X)\not\equiv 0$.
+\item There is no finite \'etale cover of $X$ by an abelian
+threefold.
+\end{enumerate}
+In particular, if $h^1(X,\OO_X)=0$ and $\rho(X)\ge 4$, then $X$
+contains a rational curve.
+\end{cor}
+
+Here $c_2(X)$ is viewed as a linear form on $N^1(X)_\RR$.
+This answers the question following \cite[Theorem~0.1]{OS}
+for Picard number at least four. The case of Picard number one
+remains open.
+
+\topic{Divisors on the nef boundary}
+To explain the difficulty, let $X$ be as in
+Theorem~\ref{thm:main}. Suppose we have a nonzero effective
+divisor $P$ which is not ample. If $P$ is not nef, applying the
+cone theorem to $(X,tP)$ for small $t>0$ gives a rational curve.
+If $P$ is nef, log abundance in dimension three gives a morphism
+defined by a multiple of $P$. One can then use the geometry of
+the contraction to find a rational curve on $X$. This is a result
+of Peternell and Oguiso, see \cite{Pet,Og93} and
+\cite[Theorem~2.2]{DF}.
+
+It is natural to ask whether it suffices to have a nonzero
+Cartier divisor $P$ on the boundary of the nef cone, as conjectured
+by Oguiso. When $c_2(X)\cdot P>0$, a multiple of $P$ is effective
+\cite[Lemma~2.2]{LS}. In general Diverio and Ferretti
+\cite[Theorem~3.1]{DF} proved the conjecture for $\rho(X)\ge 5$,
+and Liu and Svaldi \cite[Theorem~6.3]{LS} proved it when
+$c_3(X)\ne 0$. Here $b_2(X)=\rho(X)$ since $h^2(X,\OO_X)=0$.
+
+Since $\rho(X)\ge 2$ and $c_2(X)$ is positive on ample classes,
+it is easy to find a real divisor $D$ on the nef boundary with
+$c_2(X)\cdot D>0$. The difficulty is to find a rational one.
+How can we use linear systems if the ray of $D$ is irrational?
+
+\topic{Curves of small degree}
+The following result on polarised threefolds allows us to
+compare the curves obtained from different linear systems.
+
+\begin{prop}\label{prop:sequence}
+Let $\gamma>0$ and $b\ge 1$ be real numbers. Let $X$ be a smooth
+projective threefold and let $L_i$, $i\in\mathbb N$, be ample
+Cartier divisors on $X$. Put $V_i=L_i^3$. Assume that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $V_i\to\infty$ and $h^0(X,L_i)\ge (1+\gamma)V_i/6$,
+\item $L_i^2\cdot S\ge V_i^{2/3}$ for every integral surface
+$S\subset X$, and
+\item $bL_{i+1}-L_i$ is nef.
+\end{enumerate}
+Then there is a covering family of integral curves on $X$ whose
+members $C$ satisfy $L_i\cdot C<d$ for all sufficiently large $i$,
+where $d$ depends only on $\gamma$.
+\end{prop}
+
+The proposition makes no assumption on $K_X$. We explain how
+to apply it to the existence of rational curves.
+
+\subsection{Sketch of the proof}
+Let $X$ be as in Theorem~\ref{thm:main} and suppose that $X$
+contains no rational curve. We will construct a sequence of
+ample divisors as in Proposition~\ref{prop:sequence} for which
+$L_i\cdot C$ tends to infinity for \emph{every fixed curve} $C$.
+The contradiction is then immediate. It is important here that
+we need no information about the genus of the covering curves.
+
+As $X$ contains no rational curve, every nonzero
+effective divisor is ample by the result of Peternell and Oguiso.
+In particular, for an integral surface $S$ we have $S^3\ge 1$.
+The Khovanskii--Teissier inequality now gives (ii) of
+Proposition~\ref{prop:sequence} for any ample Cartier divisor.
+Moreover the nef cone is equal to the pseudo-effective cone,
+hence every nef boundary class has zero cube.
+
+\topic{Choosing the polarisations}
+Cut the nef cone by a rational plane through an ample class $H$.
+On one of the two boundary rays of the resulting cone take a
+divisor $D$ with $c_2(X)\cdot D>0$. By the above discussion the ray
+is irrational. We can write $D=W+\alpha H$ where $W,H$ are
+Cartier and $\alpha$ is irrational. Thus $D$ has positive degree
+on every curve. Also $D^2\cdot H>0$ as an irrational root of a
+rational cubic is simple.
+
+Take rational approximations $p_i/q_i$ to $\alpha$ from above
+and put
+\[
+ L_i=q_iW+p_iH=q_iD+e_iH,\qquad e_i=p_i-q_i\alpha.
+\]
+When $0<e_i<1/q_i$, the cubic term in Riemann--Roch is at most
+of order $q_i$ since $D^3=0$. On the other hand the linear term
+is at least a positive constant times $q_i$. This accounts for
+the factor $1+\gamma$ in (i).
+
+We also need control over two successive approximations. For
+this we show that $q|p-q\alpha|$ is bounded away from zero on
+\emph{both} sides of $\alpha$. On the ample side we bound the
+number of sections in terms of the volume. On the other side the
+divisor $qW+pH$ has no sections. Restricting to a fixed surface
+and applying vanishing gives a contradiction if the approximation
+is too good. This bounds the ratios of successive denominators
+and gives (iii).
+
+\topic{Comparing the curves}
+An upper bound for the number of sections in terms of the
+Seshadri constant shows that (i) forces this constant to be
+bounded from above. By a theorem of Ein, K\"uchle and Lazarsfeld
+and by (ii) we get a covering family of curves of bounded
+$L_i$-degree. By (iii) the curves obtained for $L_{i+1}$ also
+have bounded $L_i$-degree.
+
+To compare the two families we use (i) a second time. It gives
+a member of $|L_i|$ of multiplicity at least $\lambda V_i^{1/3}$
+at a given point, for some fixed $\lambda>1$. Moving along a
+curve of the first family and then along curves of the second
+family decreases the multiplicity by a bounded amount. If the
+two numerical classes differ, we get a surface in this member
+with coefficient at least $\lambda V_i^{1/3}-O(1)$. This
+contradicts (ii). Thus the numerical class of the curves is
+eventually independent of $i$.
+
+\topic{Use of AI}
+Dot developed the proposed argument in the course of an
+autonomous AI investigation. In preparing this paper, Codex
+combined the comparison of successive polarisations with the
+multiplicity argument, gave a direct count of sections using
+initial monomials, and wrote and checked the draft. The argument
+is being made available for independent review.
+
+\clearpage
+\section{Sections and curves of small degree}\label{sec:sections}
+
+We write $h^0(X,L)$ for $h^0(X,\OO_X(L))$. By a curve we mean an
+integral projective curve. A rational curve is a curve whose
+normalisation is $\PP^1$. A very general point is a point outside
+a countable union of proper closed subsets.
+
+\subsection{Counting sections}
+Let $L$ be an ample Cartier divisor on a smooth projective variety
+$X$ of dimension $n>0$. Denote by $\pi\colon Y\to X$ the blowup
+of a closed point $x$ with exceptional divisor $E$, i.e.\
+$\mathfrak m_x\OO_Y=\OO_Y(-E)$. Recall that the Seshadri constant
+of $L$ at $x$ is
+\[
+ \eps(L;x)=\sup\{t\ge 0\mid \pi^*L-tE\text{ is nef}\}.
+\]
+We first give an upper bound for $n!h^0(X,L)/L^n$ which tends
+to one as $\eps(L;x)$ tends to infinity.
+
+\begin{lemma}\label{lem:jets}
+In the above setting,
+\[
+ h^0(X,L)\le
+ \left(1+\frac{n}{\eps(L;x)}\right)^n\frac{L^n}{n!}.
+\]
+\end{lemma}
+
+\begin{proof}
+Take a rational number $0<t<\eps(L;x)$. Then $\pi^*L-tE$ is
+ample since this holds for sufficiently small positive $t$.
+For sufficiently divisible $k\gg 0$ put $l=nk/t$. By Serre
+vanishing
+\[
+ H^1(Y,\OO_Y(l\pi^*L-nkE))=0.
+\]
+Since $\pi_*\OO_Y(-nkE)=\mathfrak m_x^{nk}$, the Leray spectral
+sequence gives $H^1(X,\OO_X(lL)\otimes\mathfrak m_x^{nk})=0$.
+Thus sections of $lL$ give all jets of order $nk-1$ at $x$.
+
+Choose regular parameters at $x$ and a local generator of
+$\OO_X(L)$. Order the monomials first by total degree and then
+lexicographically. The exponent of the first nonzero monomial
+of a product is the sum of the exponents for the factors. By
+elimination we can take a basis $s_a$ of $H^0(X,L)$ with
+distinct initial exponents $a\in\ZZ_{\ge 0}^n$. Indeed, the maps
+to jets of increasing order have decreasing kernels with zero
+intersection, hence are injective for large order.
+
+For each $u\in\{0,\ldots,k-1\}^n$, choose a section $\sigma_u$
+of $lL$ whose initial exponent is $u$. This is possible as
+$\sum u_j<nk$. The sections
+\[
+                   s_a^k\sigma_u\in H^0(X,(k+l)L)
+\]
+have initial exponents $ka+u$. These are distinct as we recover
+$u$ by reducing each coordinate modulo $k$. Thus the sections
+are linearly independent, so
+\[
+ k^n h^0(X,L)\le h^0(X,(k+l)L).
+\]
+Dividing by $k^n$ and letting $k$ tend to infinity gives the
+claimed bound with $t$ in place of $\eps(L;x)$. Now let $t$
+tend to $\eps(L;x)$.
+\end{proof}
+
+\subsection{Covering families}
+A covering family of curves on $X$ will mean a flat family of
+integral curves in $X$ over an integral variety $T$ such that
+the total space maps dominantly to $X$. We can always replace
+$T$ by a nonempty open subset. All members have the same
+numerical class. Indeed, the degree of a line bundle on the
+members is the difference of two Euler characteristics which
+are constant in the family.
+
+We recall the following theorem of Ein, K\"uchle and Lazarsfeld.
+
+\begin{theorem}[{\cite[Theorem~3.1]{EKL}}]\label{thm:ekl}
+Let $X$ be a smooth projective variety of dimension $n>0$ and
+$L$ an ample Cartier divisor. Assume that $a>0$ is a real
+number and $Z$ is a countable union of proper closed subsets
+of $X$ such that
+\[
+                        L^r\cdot Y\ge (ra)^r
+\]
+for every integral subvariety $Y$ of dimension $r>0$ which is
+not contained in $Z$. Then $\eps(L;x)\ge a$ at a very general
+point $x$ of $X$.
+\end{theorem}
+
+In particular, taking $a=1/n$ and $Z=\emptyset$, we see that
+$\eps(L;x)\ge 1/n$ at a very general point as the intersection
+numbers in question are positive integers. Hence by
+Lemma~\ref{lem:jets},
+\begin{equation}\label{eq:coarse}
+                h^0(X,L)\le (1+n^2)^n\frac{L^n}{n!}.
+\end{equation}
+
+\begin{lemma}\label{lem:cover}
+Let $\gamma>0$. There is a natural number $d$ depending only
+on $\gamma$ with the following property. Assume that $X$ is a
+smooth projective threefold and $L$ is an ample Cartier divisor
+on $X$ such that
+\[
+ h^0(X,L)\ge(1+\gamma)\frac{L^3}{6},\qquad L^3\ge(3d)^3,
+\]
+and $L^2\cdot S\ge(2d)^2$ for every integral surface $S$ on $X$.
+Then there is a covering family of curves of $L$-degree $<d$.
+\end{lemma}
+
+\begin{proof}
+Take $d$ so that $(1+3/d)^3<1+\gamma$. By
+Lemma~\ref{lem:jets} we have $\eps(L;x)<d$ at every point $x$.
+
+Assume that there is no such family. The integral curves of
+$L$-degree $<d$ are parametrised by a countable union of integral
+varieties. For example, fix a very ample divisor, take the loci
+of integral curves in the corresponding Hilbert schemes and
+use constancy of degree on each irreducible component. Take $Z$
+to be the union of the closures of the images in $X$ of the
+resulting families. By assumption each of these closures is
+proper. For a curve $C$ not contained in $Z$ we have
+$L\cdot C\ge d$. The inequalities for surfaces and for $X$ now
+allow us to apply Theorem~\ref{thm:ekl} with $a=d$. This gives
+a contradiction.
+\end{proof}
+
+\section{Comparing two covering families}\label{sec:comparison}
+
+\subsection{Multiplicity along a moving curve}
+We give the multiplicity estimate needed for the comparison.
+The argument is related to the differentiation method in
+\cite[Section~3]{EKL} and to the study of curves of bounded
+degree through a general point in \cite{Hw}. We need the estimate
+also when the point at which we start is singular on the curve.
+
+\begin{lemma}\label{lem:propagate}
+Let $X$ be a smooth projective variety and let $\{C_t\}_{t\in T}$
+be a covering family of curves on $X$. After replacing $T$ by a
+nonempty open subset, the following holds. For any effective
+Cartier divisor $G$ on $X$, any $t\in T$ and any $x,y\in C_t$,
+we have
+\[
+           \mult_y G\ge \mult_x G-G\cdot C_t .
+\]
+\end{lemma}
+
+\begin{proof}
+We can assume that $T$ is smooth. Resolve the total space of the
+family and denote the induced morphisms by
+\[
+                    T\xleftarrow{\,f\,}\mathcal C
+                       \xrightarrow{\,u\,}X .
+\]
+After shrinking $T$ we can assume that $f$ is smooth and projective
+with integral fibres and that $F_t=f^{-1}(t)$ maps birationally
+onto $C_t$ for every $t$. Indeed, these assertions hold on the
+generic fibre by resolution in characteristic zero and geometric
+integrality. The open set on which the resolution is an isomorphism
+meets each fibre in a dense open set after shrinking the base.
+Moreover, since $u$ is dominant it is smooth on a nonempty open
+subset of $\mathcal C$. Its smooth locus meets the general fibre
+of $f$, so on shrinking $T$ again we can assume that $u$ is smooth
+at a general point of every $F_t$.
+
+Fix $t$ and let $I$ be the ideal sheaf of $F=F_t$. Take a section
+$s$ of $\OO_X(G)$ defining $G$. Let $j$ be the order of $u^*s$
+at the generic point of $F$. We have
+\[
+ I^i/I^{i+1}\simeq
+ \OO_F\otimes_{\CC}\Sym^i T_t^*T
+\]
+since $f$ is smooth, where $T_t^*T$ is the cotangent space of
+$T$ at $t$. In particular, $u^*s$ belongs to $I^j$ locally along
+the whole of $F$, in local trivialisations. In fact, for $i<j$
+the image at the $i$-th step is generically zero, hence zero
+as the quotient is locally free on $F$. At the $j$-th step we
+therefore obtain a nonzero element of
+\[
+ H^0(F,u^*\OO_X(G)|_F)\otimes_{\CC}\Sym^j T_t^*T.
+\]
+
+Put $m=\mult_x G$ and choose a point $z\in F$ over $x$.
+The order of $u^*s$ at $z$ is at least $m$. Complete the
+pullbacks of local parameters at $t$ to a regular system of
+parameters at $z$. In these coordinates the coefficients of
+degree $j$ in the base parameters vanish to order at least $m-j$
+on $F$ at $z$. At least one coefficient is a nonzero section
+of a line bundle of degree $G\cdot C_t$ on the complete smooth
+curve $F$. Hence $j\ge m-G\cdot C_t$.
+
+At a general point of $F$ the multiplicity of the pullback is
+at least $j$, and $u$ is smooth there. A smooth pullback preserves
+point multiplicities. It follows that $\mult_y G\ge j$ for general
+$y\in C_t$, hence for all $y\in C_t$ by closedness.
+\end{proof}
+
+\subsection{The numerical class of the curves}
+We now apply the lemma twice. The fact that we can work with a
+member of $|L|$ itself will be important.
+
+\begin{lemma}\label{lem:unique}
+Let $\gamma,d>0$ be real numbers. There is a number $v$
+depending only on $\gamma,d$ with the following property.
+Let $X$ be a smooth projective threefold and $L$ an ample
+Cartier divisor on $X$. Put $V=L^3$ and assume that
+\[
+ V\ge v,\qquad h^0(X,L)\ge(1+\gamma)V/6,\qquad
+ L^2\cdot S\ge V^{2/3}
+\]
+for every integral surface $S$ on $X$. Then any two covering
+families of curves of $L$-degree at most $d$ have the same
+numerical class.
+\end{lemma}
+
+\begin{proof}
+Choose $1<\lambda<(1+\gamma)^{1/3}$ and put
+$m=\lceil\lambda V^{1/3}\rceil$. Taking $v$ sufficiently large
+depending only on $\gamma,d$, we have
+\[
+ \binom{m+2}{3}<(1+\gamma)V/6,\qquad m-2d>V^{1/3}.
+\]
+Indeed the left hand side of the first inequality is
+$\lambda^3 V/6+O(V^{2/3})$. At a smooth point of $X$, the
+condition that a section vanish to order at least $m$ imposes
+at most $\binom{m+2}{3}$ linear conditions.
+
+Suppose that we have two such families with different numerical
+classes. Shrink both parameter spaces as in
+Lemma~\ref{lem:propagate}. Take a nonempty open subset $U$ of
+$X$ covered by members of each family. Fix $x\in U$ and take
+$G\in|L|$ with $\mult_xG\ge m$. Let $C$ be a member of the first
+family containing $x$. Then $\mult_yG\ge m-d$ for every $y\in C$.
+
+For each $y\in C\cap U$, take a member $C'_y$ of the second
+family passing through $y$. Since $C'_y$ and $C$ are numerically
+different, they meet in only finitely many points. Thus we get
+infinitely many distinct $C'_y$. By a second application of
+Lemma~\ref{lem:propagate} they are contained in
+\[
+              \{z\in X\mid\mult_zG\ge m-2d\}.
+\]
+This is a proper closed subset of $X$ containing infinitely
+many curves. It therefore contains an integral surface $S$.
+At a general point of $S$ the multiplicity of $G$ is the
+coefficient of $S$ in $G$. Thus
+\[
+ V=L^2\cdot G\ge (m-2d)L^2\cdot S
+                 \ge (m-2d)V^{2/3}>V,
+\]
+a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sequence}]
+Choose $d$ as in Lemma~\ref{lem:cover}. By (i) and (ii) of
+the proposition, for each sufficiently large $i$ we get a
+covering family of curves of $L_i$-degree $<d$. Denote its
+numerical class by $\alpha_i$. By (iii) we have
+\[
+ L_i\cdot\alpha_i<d,\qquad
+ L_i\cdot\alpha_{i+1}\le bL_{i+1}\cdot\alpha_{i+1}<bd .
+\]
+Apply Lemma~\ref{lem:unique} to $L_i$ with the degree bound $bd$.
+As $V_i\to\infty$, this gives $\alpha_i=\alpha_{i+1}$ for every
+sufficiently large $i$. Thus for some $i_0$ we have
+$\alpha_i=\alpha_{i_0}$ for all $i\ge i_0$. The family chosen
+for $i_0$ has the required property.
+\end{proof}
+
+\section{Approximating a nef divisor}\label{sec:approx}
+
+Let $X$ be a smooth projective threefold with $K_X\sim 0$.
+Put $\tau(L)=c_2(X)\cdot L$. For a Cartier divisor $L$,
+Riemann--Roch gives
+\begin{equation}\label{eq:rr}
+         \chi(X,\OO_X(L))=\frac{L^3}{6}+\frac{\tau(L)}{12}.
+\end{equation}
+Here $\chi(X,\OO_X)=0$ by Serre duality. Moreover $\tau$ is
+nonnegative on the nef cone by Miyaoka's inequality \cite{Miy}.
+If $\tau$ is nonzero, it is positive on every ample class.
+
+\subsection{Approximation on the two sides}
+Assume that $H,W$ are Cartier divisors on $X$, that $H$ is
+ample and that for some irrational number $\alpha$ the divisor
+$D=W+\alpha H$ is nef with
+\[
+                         D^3=0,\qquad \tau(D)>0.
+\]
+There are two useful consequences of irrationality. First,
+$D\cdot C>0$ for every curve $C$ as $H\cdot C$ is a positive
+integer. Secondly,
+\[
+                             A:=D^2\cdot H>0 .
+\]
+Indeed the integral cubic $(W+tH)^3$ has $\alpha$ as a root,
+and has leading coefficient $H^3>0$. If its derivative vanished
+at $\alpha$, the square of the minimal polynomial of $\alpha$
+would divide the cubic. This is impossible as that polynomial
+has degree at least two.
+
+\begin{lemma}\label{lem:approx}
+Under these assumptions there exists a constant $c>0$ such that
+\[
+                        q|p-q\alpha|\ge c
+\]
+for every integer $p$ and every positive integer $q$.
+\end{lemma}
+
+\begin{proof}
+Suppose otherwise. There is a sequence with $q\to\infty$ and
+$q|e|\to 0$ where $e=p-q\alpha$. Passing to a subsequence we
+can assume that $e$ has constant sign. Put
+\[
+                        L=qW+pH=qD+eH .
+\]
+Expanding the cube gives
+\begin{equation}\label{eq:cube}
+       L^3=3q^2eA+3qe^2D\cdot H^2+e^3H^3 .
+\end{equation}
+In particular $L^3=o(q)$. On the other hand,
+by \eqref{eq:rr},
+\[
+                \chi(X,\OO_X(L))=q\tau(D)/12+o(q).
+\]
+
+\step{1} Suppose $e>0$. Then $L$ is ample. By Kodaira vanishing
+and \eqref{eq:coarse},
+\[
+        \chi(X,\OO_X(L))=h^0(X,L)\le 10^3 L^3/6=o(q),
+\]
+contrary to $\tau(D)>0$.
+
+\step{2} Suppose $e<0$. We have $D^2\cdot L=eA<0$, hence
+$h^0(X,L)=0$ as $D$ is nef. We show that
+$H^2(X,\OO_X(L))=H^3(X,\OO_X(L))=0$ for $q$ large.
+
+Fix a smooth integral surface $S\in |mH|$ for some $m\gg 0$.
+Then $D|_S$ is nef and big as $(D|_S)^2=mA>0$. In fact it is
+ample. To see this, write $D|_S\equiv aH|_S+F$ where $a>0$
+and $F$ is an effective $\RR$-divisor, by Kodaira's lemma. For
+a curve $C$ on $S$ outside the support of $F$ we have
+$D\cdot C\ge aH\cdot C$. As $D$ has strictly positive degree
+on the finitely many components of $F$, decreasing $a$ we can
+assume that this inequality holds for every curve on $S$.
+Thus $D|_S-aH|_S$ is nef, as required.
+
+It follows that $L|_S$ is ample for $q$ large. Also
+$L+S\equiv qD+(m+e)H$ is ample. By adjunction we have an
+exact sequence
+\[
+ 0\to\OO_X(L)\to\OO_X(L+S)\to\OO_S(K_S+L|_S)\to 0.
+\]
+Both the middle term and the last term have vanishing higher
+cohomology by Kodaira vanishing. This proves the asserted
+vanishing. Thus $\chi(X,\OO_X(L))=-h^1(X,\OO_X(L))\le 0$,
+again a contradiction.
+\end{proof}
+
+\subsection{Successive polarisations}
+The lower bound for approximation from below in
+Lemma~\ref{lem:approx} is needed even though we only use
+polarisations obtained by approximation from above.
+
+\begin{prop}\label{prop:polarise}
+With $X,H,W,D$ as above, there is a sequence of ample Cartier
+divisors $L_i$ and there are real numbers $\gamma>0$ and
+$b\ge 1$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $L_i^3\to\infty$ and $h^0(X,L_i)\ge(1+\gamma)L_i^3/6$,
+\item $bL_{i+1}-L_i$ is nef, and
+\item $L_i\cdot C\to\infty$ for each curve $C$ on $X$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Take $0<c<1$ as in Lemma~\ref{lem:approx}. Let $P_j/Q_j$
+be the convergents of the simple continued fraction of $\alpha$.
+Recall that consecutive convergents lie on opposite sides of
+$\alpha$ and $|P_jQ_{j+1}-P_{j+1}Q_j|=1$. In particular,
+\[
+           \frac{c}{Q_j}\le |P_j-Q_j\alpha|<\frac{1}{Q_{j+1}} .
+\]
+Let $p_i/q_i$ be the successive convergents from above. Since
+we take every other convergent, $q_{i+1}/q_i\le c^{-2}$.
+Discarding initial terms we may assume the denominators are
+strictly increasing. Put
+\[
+ e_i=p_i-q_i\alpha,\qquad
+ L_i=q_iW+p_iH=q_iD+e_iH .
+\]
+Then $c/q_i\le e_i<1/q_i$, so $L_i$ is ample. By
+\eqref{eq:cube} we have $L_i^3=3q_i^2e_i A+O(1/q_i)$.
+Thus there exist positive constants $a_1,a_2$ such that
+\[
+ a_1q_i\le L_i^3\le a_2q_i,\qquad
+ \tau(L_i)\ge q_i\tau(D).
+\]
+By Kodaira vanishing and \eqref{eq:rr} this gives (i) with
+$\gamma=\tau(D)/(2a_2)$.
+
+Since $e_i/e_{i+1}\le q_{i+1}/(cq_i)\le c^{-3}$, taking
+$b=c^{-3}$ gives
+\[
+ bL_{i+1}-L_i=(bq_{i+1}-q_i)D+(be_{i+1}-e_i)H
+\]
+with both coefficients nonnegative. This proves (ii). Finally
+$L_i\cdot C\ge q_iD\cdot C$ tends to infinity for every fixed
+curve $C$, proving (iii).
+\end{proof}
+
+\section{Proof of the main results}\label{sec:main}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose that $X$ contains no rational curve. Since $X$ is simply
+connected we have $h^1(X,\OO_X)=0$ and hence $h^2(X,\OO_X)=0$.
+Moreover $\tau=c_2(X)$ is numerically nonzero. Indeed, otherwise
+$X$ would have a finite \'etale cover by an abelian threefold,
+see \cite[Section~2.2]{LS} or the flatness criterion recalled in
+\cite[Section~0]{OS}.
+
+\step{1} By the result of Peternell and Oguiso in
+\cite[Theorem~2.2]{DF}, every nonzero effective integral divisor
+on $X$ is ample. In particular, the pseudo-effective cone is
+equal to the nef cone. Thus a nef boundary class has zero cube,
+as a nef class of positive cube is big and so belongs to the
+interior of the pseudo-effective cone.
+
+Take an ample Cartier divisor $H$ primitive in the lattice of
+Cartier divisors modulo numerical equivalence. Since
+$\rho(X)\ge 2$, we can take a rational two-dimensional subspace
+$U\subset N^1(X)_\RR$ containing $H$. The cone
+$\Nef(X)\cap U$ is closed, contains no line and has $H$ in its
+relative interior. Both its boundary rays lie in the boundary
+of $\Nef(X)$. Since $\tau(H)>0$, we can choose one of these
+rays on which $\tau$ is positive away from the origin.
+
+If this ray is rational, take a nonzero Cartier divisor $P$
+on it. Then $P$ is nef, $P^3=0$ and $\tau(P)>0$. Thus its
+numerical dimension is one or two. By
+\cite[Lemma~2.2(2),(3)]{LS}, $P$ is semi-ample. A positive
+multiple of $P$ is then linearly equivalent to a nonzero
+effective divisor, contradicting Step~1 since $P$ is not ample.
+
+\step{2} The chosen ray is therefore irrational. Complete $H$
+to a basis $H,W$ of the lattice in $U$. Changing the sign of $W$
+and scaling a generator of the ray, we obtain
+\[
+               D=W+\alpha H,\qquad \alpha\in\RR\setminus\QQ .
+\]
+By construction $D$ is nef, $D^3=0$ and $\tau(D)>0$.
+Take the ample Cartier divisors $L_i$ given by
+Proposition~\ref{prop:polarise}.
+
+For every integral surface $S\subset X$, the divisor $S$ is
+Cartier since $X$ is smooth, and ample by Step~1. In particular
+$S^3$ is a positive integer. Thus by Khovanskii--Teissier
+\[
+                 (L_i^2\cdot S)^3\ge (L_i^3)^2 S^3
+                                  \ge (L_i^3)^2 .
+\]
+Consequently all the assumptions of
+Proposition~\ref{prop:sequence} hold. We get a curve $C$ on
+$X$ for which $L_i\cdot C$ is bounded. This contradicts
+Proposition~\ref{prop:polarise}(iii).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:general}]
+If $X$ has a finite \'etale cover by an abelian threefold,
+then $c_2(X)\equiv 0$ by pullback and the projection formula.
+Moreover any morphism $\PP^1\to X$ lifts to the cover and hence
+is constant. Conversely, $c_2(X)\equiv 0$ implies the existence
+of such a cover by the flatness criterion recalled above.
+
+Suppose now that $X$ has no such cover. By the
+Beauville--Bogomolov decomposition \cite[Theorem~2]{Bea},
+some finite \'etale cover of $X$ is a simply connected threefold with
+trivial canonical bundle or the product of a K3 surface with
+an elliptic curve. In either case the cover is projective.
+In the first case the Picard number of the cover is at least
+$\rho(X)$ by injectivity of pullback on numerical divisor classes.
+Thus the cover contains a rational curve by
+Theorem~\ref{thm:main}. In the second case we take a rational
+curve in a K3 fibre \cite{MM}. In both cases the image on $X$
+is a rational curve. The last assertion now follows from
+\cite[Theorem~0.1]{OS}.
+\end{proof}
+
+\bibliographystyle{alpha}
+\bibliography{rational-curves}
+\end{document}
